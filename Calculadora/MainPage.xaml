@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Calculadora.MainPage"
+             >
+
+    <ContentPage.Resources>
+        <Style x:Key="BtnBase" TargetType="Button">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinimumHeightRequest" Value="55" />
+        </Style>
+
+        <Style x:Key="BtnNumero" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#ECECEC, Dark=#3A3A3A}" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#1F1F1F, Dark=White}" />
+        </Style>
+
+        <Style x:Key="BtnOperador" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="BackgroundColor" Value="#512BD4" />
+            <Setter Property="TextColor" Value="White" />
+        </Style>
+
+        <Style x:Key="BtnFuncion" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#D6D0F5, Dark=#4B3E8C}" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light=#2B1B78, Dark=White}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="15">
+
+        <Border Grid.Row="0"
+                Padding="15,10"
+                StrokeThickness="0"
+                BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#1E1E1E}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14" />
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="4">
+                <Label x:Name="lblOperacion"
+                       Text=" "
+                       FontSize="18"
+                       TextColor="Gray"
+                       HorizontalTextAlignment="End"
+                       LineBreakMode="HeadTruncation" />
+
+                <Label x:Name="lblResultado"
+                       Text="0"
+                       FontSize="44"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="End"
+                       LineBreakMode="HeadTruncation" />
+
+                <Label x:Name="lblMensaje"
+                       Text=" "
+                       FontSize="14"
+                       TextColor="#D32F2F"
+                       HorizontalTextAlignment="End" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="1"
+              RowDefinitions="*,*,*,*,*"
+              ColumnDefinitions="*,*,*,*"
+              RowSpacing="10"
+              ColumnSpacing="10">
+
+            <Button x:Name="btnCE"     Grid.Row="0" Grid.Column="0" Text="CE" Style="{StaticResource BtnFuncion}" Clicked="CE_Clicked" />
+            <Button x:Name="btnC"      Grid.Row="0" Grid.Column="1" Text="C"  Style="{StaticResource BtnFuncion}" Clicked="C_Clicked" />
+            <Button x:Name="btnBorrar" Grid.Row="0" Grid.Column="2" Text="⌫"  Style="{StaticResource BtnFuncion}" Clicked="Borrar_Clicked" />
+            <Button x:Name="btnDividir" Grid.Row="0" Grid.Column="3" Text="÷" Style="{StaticResource BtnOperador}" Clicked="Operador_Clicked" />
+
+            <Button Grid.Row="1" Grid.Column="0" Text="7" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="1" Grid.Column="1" Text="8" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="1" Grid.Column="2" Text="9" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button x:Name="btnMultiplicar" Grid.Row="1" Grid.Column="3" Text="×" Style="{StaticResource BtnOperador}" Clicked="Operador_Clicked" />
+
+            <Button Grid.Row="2" Grid.Column="0" Text="4" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="2" Grid.Column="1" Text="5" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="2" Grid.Column="2" Text="6" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button x:Name="btnRestar" Grid.Row="2" Grid.Column="3" Text="−" Style="{StaticResource BtnOperador}" Clicked="Operador_Clicked" />
+
+            <Button Grid.Row="3" Grid.Column="0" Text="1" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="3" Grid.Column="1" Text="2" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button Grid.Row="3" Grid.Column="2" Text="3" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button x:Name="btnSumar" Grid.Row="3" Grid.Column="3" Text="+" Style="{StaticResource BtnOperador}" Clicked="Operador_Clicked" />
+
+            <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Text="0" Style="{StaticResource BtnNumero}" Clicked="Numero_Clicked" />
+            <Button x:Name="btnPunto" Grid.Row="4" Grid.Column="2" Text="." Style="{StaticResource BtnNumero}" Clicked="Punto_Clicked" />
+            <Button x:Name="btnIgual" Grid.Row="4" Grid.Column="3" Text="=" Style="{StaticResource BtnOperador}" Clicked="Igual_Clicked" />
+        </Grid>
+    </Grid>
+</ContentPage>
